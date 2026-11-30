@@ -77,8 +77,9 @@ describe "Amazon Chime SDK Meetings with AWS Emulator", type: :request, if: ENV[
     attendee_path = "#{meeting_path_of(@room, meeting["Meeting"]["MeetingId"])}/attendees/#{meeting["Attendee"]["AttendeeId"]}"
     delete attendee_path, headers: @auth_headers
     expect(response).to have_http_status(204)
+    # Amazon Chime SDK returns ForbiddenException for an attendee who is not in the meeting
     get attendee_path, headers: @auth_headers
-    expect(response).to have_http_status(404)
+    expect(response).to have_http_status(403)
   end
 
   it "deletes a meeting" do
