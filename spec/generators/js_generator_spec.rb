@@ -10,6 +10,36 @@ describe ChimeSdk::Generators::JsGenerator, type: :generator do
     gen.invoke_all
   end
 
+  describe 'checking out the pinned commit' do
+    let(:gen) { generator }
+
+    before do
+      allow(gen).to receive(:puts)
+      allow(gen).to receive(:system).and_call_original
+      allow(gen).to receive(:system).with(/git clone/).and_return(true)
+    end
+
+    it 'aborts without running npm when the clone fails' do
+      allow(gen).to receive(:system).with(/git clone/).and_return(false)
+      expect(gen).not_to receive(:system).with(/npm/)
+      expect { gen.build_and_copy_chime_sdk_js }.to raise_error(SystemExit)
+    end
+
+    it 'aborts without running npm when the checkout of the pinned commit fails' do
+      allow(gen).to receive(:system).with(/git -c advice.detachedHead=false checkout/).and_return(false)
+      expect(gen).not_to receive(:system).with(/npm/)
+      expect { gen.build_and_copy_chime_sdk_js }.to raise_error(SystemExit)
+    end
+
+    it 'aborts without running npm when HEAD is not the pinned commit' do
+      allow(gen).to receive(:system).with(/git -c advice.detachedHead=false checkout/).and_return(true)
+      allow(gen).to receive(:`).and_call_original
+      allow(gen).to receive(:`).with(/git rev-parse HEAD/).and_return("0" * 40 + "\n")
+      expect(gen).not_to receive(:system).with(/npm/)
+      expect { gen.build_and_copy_chime_sdk_js }.to raise_error(SystemExit)
+    end
+  end
+
   describe 'generating files' do
     context 'when npm is installed' do
       context 'without specified amazon-chime-sdk-js version' do

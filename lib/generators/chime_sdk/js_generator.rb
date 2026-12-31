@@ -77,11 +77,22 @@ module ChimeSdk
           end
         end
 
-        system "mkdir -p tmp"
-        puts "Cloning into 'amazon-chime-sdk-js' git repository in tmp directory ..."
-        system "cd tmp; git clone https://github.com/aws-samples/amazon-chime-sdk.git > /dev/null 2>&1"
-        system "cd tmp/amazon-chime-sdk; git -c advice.detachedHead=false checkout #{SINGLEJS_REPOSITORY_COMMIT} > /dev/null 2>&1"
         repository_path = "tmp/amazon-chime-sdk"
+        system "mkdir -p tmp"
+        # Remove the repository left by a previous run so that it is never used instead of a fresh clone
+        system "rm -rf #{repository_path}"
+        puts "Cloning into 'amazon-chime-sdk-js' git repository in tmp directory ..."
+        unless system("cd tmp; git clone https://github.com/aws-samples/amazon-chime-sdk.git > /dev/null 2>&1")
+          puts "[Abort] Failed to clone aws-samples/amazon-chime-sdk repository"
+          exit
+        end
+        # Never run npm scripts in the repository unless the pinned commit is checked out
+        checked_out = system("cd #{repository_path}; git -c advice.detachedHead=false checkout #{SINGLEJS_REPOSITORY_COMMIT} > /dev/null 2>&1")
+        unless checked_out && `cd #{repository_path}; git rev-parse HEAD`.strip == SINGLEJS_REPOSITORY_COMMIT
+          system "rm -rf #{repository_path}"
+          puts "[Abort] Failed to check out the pinned commit #{SINGLEJS_REPOSITORY_COMMIT} of aws-samples/amazon-chime-sdk repository"
+          exit
+        end
         singlejs_path = "#{repository_path}/utils/singlejs"
         package_json_path = "#{singlejs_path}/package.json"
 

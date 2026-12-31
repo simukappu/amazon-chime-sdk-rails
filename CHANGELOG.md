@@ -1,3 +1,11 @@
+## 2.2.4 / Unreleased
+[Full Changelog](http://github.com/simukappu/amazon-chime-sdk-rails/compare/v2.2.3...v2.2.4)
+
+Security Fixes:
+
+* Abort `chime_sdk:js` generator without running npm scripts when the clone of aws-samples/amazon-chime-sdk or the checkout of its pinned commit fails, or when HEAD is not the pinned commit. The generator ran npm scripts of the default branch then
+* Ignore `create_meeting_with_attendee=true` parameter in `meetings#index` with `config.create_meeting_by_get_request`, so that GET requests cannot create attendees disabled by `config.create_meeting_with_attendee`
+
 ## 2.2.3 / 2026-11-13
 [Full Changelog](http://github.com/simukappu/amazon-chime-sdk-rails/compare/v2.2.2...v2.2.3)
 
