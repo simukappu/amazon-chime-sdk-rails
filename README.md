@@ -203,6 +203,8 @@ $ gsed -i "/variables:/a\  REACT_MEETING_DEMO_URL: $REACT_MEETING_DEMO_URL" copi
 $ copilot deploy
 ```
 
+The Dockerfile runs example Rails application in production mode. It generates a new *SECRET_KEY_BASE* on each start unless you set it, for example as a [secret of AWS Copilot CLI](https://aws.github.io/copilot-cli/docs/commands/secret-init/), so signed-in users are signed out when the service restarts.
+
 You can see *your service URL* in your deployment output. Now you can access example Rails application as this service URL in your browser.
 
 <kbd>![cloud-example-rails-app-image](https://raw.githubusercontent.com/simukappu/amazon-chime-sdk-rails/images/cloud_example_rails_app.png)</kbd>

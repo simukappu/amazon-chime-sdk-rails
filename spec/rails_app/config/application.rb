@@ -13,9 +13,6 @@ module RailsApp
       config.load_defaults Rails.version.to_f
     end
 
-    if Rails::VERSION::MAJOR >= 6
-      config.hosts.clear
-    end
 
     # Configure CORS for public API
     if defined?(Rack::Cors)

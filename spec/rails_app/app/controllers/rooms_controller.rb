@@ -1,5 +1,7 @@
 class RoomsController < ApplicationController
   before_action :authenticate_user!, except: [:index]
+  # Room members are shown only to signed-in users in JSON
+  before_action :authenticate_user!, only: [:index], if: -> { request.format.json? }
   before_action :set_room, only: [:show, :edit, :update, :destroy]
 
   # GET /rooms

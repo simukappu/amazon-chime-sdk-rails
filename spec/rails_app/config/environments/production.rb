@@ -1,4 +1,7 @@
 Rails.application.configure do
+  # Allow requests to the host of the deployed example application, e.g. the domain of the load balancer.
+  # Host authorization stays enabled in development to protect the development server from DNS rebinding.
+  config.hosts.clear if Rails::VERSION::MAJOR >= 6
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Code is not reloaded between requests.

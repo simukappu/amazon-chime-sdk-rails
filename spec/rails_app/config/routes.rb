@@ -23,7 +23,7 @@ Rails.application.routes.draw do
       # Public API called from Amazon Chime SDK React Meeting Demo application
       namespace :public do
         resources :meetings, defaults: { format: :json, create_attendee_from_meeting: false }, only: [:index, :show, :destroy] do
-          resources :meeting_attendees, as: :attendees, path: :attendees, only: [:index, :show, :destroy]
+          resources :meeting_attendees, as: :attendees, path: :attendees, only: [:show]
         end
       end
     end
