@@ -1,4 +1,4 @@
-## 2.2.4 / Unreleased
+## 2.2.4 / 2027-01-01
 [Full Changelog](http://github.com/simukappu/amazon-chime-sdk-rails/compare/v2.2.3...v2.2.4)
 
 Security Fixes:
