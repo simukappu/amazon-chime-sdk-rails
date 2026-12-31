@@ -50,9 +50,10 @@ module ChimeSdk
         # POST /meetings.json
         # @overload create(params)
         #   @param [Hash] params Request parameter options
-        #   @option params [String] :create_meeting_with_attendee (ChimeSdk.config.create_meeting_with_attendee) Whether the application creates meeting with attendee in this meetings#create action
+        #   @option params [String] :create_meeting_with_attendee (ChimeSdk.config.create_meeting_with_attendee) Whether the application creates meeting with attendee in this meetings#create action. This parameter can only disable it in meetings#index action by HTTP GET request since GET requests are not protected from CSRF.
         def create
-          if params[:create_meeting_with_attendee].to_s.to_boolean(false) || ChimeSdk.config.create_meeting_with_attendee && params[:create_meeting_with_attendee].to_s.to_boolean(true)
+          enabled_by_params = !request.get? && params[:create_meeting_with_attendee].to_s.to_boolean(false)
+          if enabled_by_params || ChimeSdk.config.create_meeting_with_attendee && params[:create_meeting_with_attendee].to_s.to_boolean(true)
             create_meeting_with_attendee
           else
             create_meeting

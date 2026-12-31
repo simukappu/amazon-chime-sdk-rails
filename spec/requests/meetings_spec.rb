@@ -173,6 +173,23 @@ describe ChimeSdk::Controller::Meetings, type: :request do
               expect(response).to have_http_status(200)
               expect(JSON.parse(response.body)["Meeting"]).to be_nil
             end
+
+            context "when ChimeSdk.config.create_meeting_with_attendee is disabled" do
+              before do
+                ChimeSdk.config.create_meeting_with_attendee = false
+              end
+
+              after do
+                ChimeSdk.config.create_meeting_with_attendee = true
+              end
+
+              it "does not create attendee with true as create_meeting_with_attendee parameter" do
+                get "#{api_path}/meetings", headers: @auth_headers, params: { create_meeting_with_attendee: true }
+                expect(response).to have_http_status(201)
+                expect(JSON.parse(response.body)["Meeting"]["MeetingId"]).to eq(@meeting_id)
+                expect(JSON.parse(response.body)["Attendee"]).to be_nil
+              end
+            end
           end
         end
 
